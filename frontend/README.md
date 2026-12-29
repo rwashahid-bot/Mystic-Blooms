@@ -2,7 +2,7 @@
 
 React (Vite) frontend for the Mystic Blooms MERN e-commerce site: customer storefront + admin panel.
 
-The site runs **without a backend** for now: all data (products, orders, settings, CMS) is kept in a mock database in the browser's localStorage. When the Express + MongoDB backend is ready, set `VITE_API_URL` and every service switches to real API calls. No page code has to change.
+With `VITE_API_URL` set, the site uses the API in `../backend`. Without it, the site runs on a mock database in the browser's localStorage (demo only: orders never reach the shop).
 
 ## Run locally
 
@@ -51,26 +51,19 @@ src/
 
 ## Connecting the backend
 
-1. Copy `.env.example` to `.env` and set `VITE_API_URL=https://your-api.vercel.app`.
-2. The frontend calls `${VITE_API_URL}/api/...` with `Authorization: Bearer <token>`.
-3. Endpoints expected by the services (see `src/services/*.js`):
+Set `VITE_API_URL` (see `.env.example`) to the API address. Setup and deployment steps are in `../backend/README.md`.
 
-| Area | Endpoints |
-|---|---|
-| Auth | `POST /auth/login`, `POST /auth/admin/login`, `POST /auth/register`, `GET /auth/me`, `POST /auth/forgot-password` |
-| Me | `PUT /users/me`, `PUT /users/me/password`, `POST/PUT/DELETE /users/me/addresses/:id` |
-| Catalogue | `GET /products`, `GET /products/slug/:slug`, `GET /products/:id`, `GET /products/filters`, `GET /categories`, `GET /categories/:slug` |
-| Orders | `POST /orders`, `POST /orders/track`, `GET /orders/mine`, `GET /orders/mine/:id`, `GET /orders/capacity` |
-| Public | `GET /settings`, `GET /cms`, `POST /coupons/validate`, `POST /enquiries`, `GET/POST /products/:id/reviews` |
-| Admin | `/admin/products`, `/admin/categories`, `/admin/orders` (+ `/status`, `/payment`, `/notes`, `/courier`), `/admin/coupons`, `/admin/reviews`, `/admin/enquiries`, `/admin/customers`, `/admin/staff`, `/admin/settings`, `/admin/cms` (+ `/draft`, `/publish`), `/admin/inventory/log`, `/admin/audit-log` |
+## SEO and Google
 
-**Important server rules:** re-price the cart and validate lead time, capacity and stock on the server (the logic in `orderService.js` mock shows exactly what to do). Store product/option/price **snapshots** in each order, keep payment status separate from order status, and never store card data.
+- **Admin → SEO**: titles, descriptions, sharing image, page settings, redirects and product scores. Products and categories have their own SEO section with live checks.
+- **Admin → Google**: Analytics, Tag Manager, Search Console verification, reports and speed test.
+- `middleware.js` runs on Vercel and puts the right title, description, sharing tags and structured data into the HTML, and serves `/sitemap.xml` and `/robots.txt`. It does not run under `npm run dev`.
 
 ## Deploy to Vercel
 
 - New Project → import the repo → **Root Directory: `frontend`**
 - Framework preset: Vite (build `npm run build`, output `dist`)
-- Environment variable: `VITE_API_URL` (once the backend is deployed)
+- Environment variable: `VITE_API_URL` (required for a live shop; redeploy after changing it)
 - `vercel.json` already rewrites all routes to `index.html` so React Router deep links work.
 
 ## Placeholders to confirm with the owner

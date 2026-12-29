@@ -6,7 +6,7 @@ import Modal from '../../../components/Modal/Modal';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
 import { useStore } from '../../../context/StoreContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { productService } from '../../../services/productService';
 import { orderService } from '../../../services/orderService';
 import { addDays, toISODate } from '../../../utils/dates';
@@ -18,7 +18,7 @@ const REASONS = ['Restock', 'Damaged', 'Correction', 'Gifted / sample', 'Returne
 const Inventory = () => {
   const { user } = useAuth();
   const { settings, refresh } = useStore();
-  const { data, loading, reload } = useAsync(async () => {
+  const { data, loading, reload } = useAdminData(async () => {
     const [products, log, capacity] = await Promise.all([productService.list({ admin: true }), productService.inventoryLog(), orderService.capacity()]);
     return { products, log, capacity };
   }, []);

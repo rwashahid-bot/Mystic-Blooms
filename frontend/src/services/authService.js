@@ -52,6 +52,7 @@ const mock = {
     return delay(publicUser(db.update('users', userId, { addresses: user.addresses.filter((a) => a._id !== addressId) })));
   },
   forgotPassword: () => delay({ message: 'If an account exists for this email, a reset link has been sent.' }),
+  resetPassword: () => fail('Password reset needs the backend.'),
 };
 
 export const authService = {
@@ -59,9 +60,14 @@ export const authService = {
   register: (data) => (USE_MOCK ? mock.register(data) : http.post('/auth/register', data)),
   me: () => (USE_MOCK ? mock.me() : http.get('/auth/me')),
   updateProfile: (id, data) => (USE_MOCK ? mock.updateProfile(id, data) : http.put('/users/me', data)),
-  changePassword: (id, current, next) => (USE_MOCK ? mock.changePassword(id, current, next) : http.put('/users/me/password', { current, next })),
+  changePassword: (id, current, next) => (USE_MOCK ? mock.changePassword(id, current, next) : http.put('/users/me/password', { current, next }).then((res) => {
+    // Other devices are logged out; this one continues with its new token
+    localStorage.setItem(TOKEN_KEY, res.token);
+    return res;
+  })),
   saveAddress: (userId, address) =>
     USE_MOCK ? mock.saveAddress(userId, address) : address._id ? http.put(`/users/me/addresses/${address._id}`, address) : http.post('/users/me/addresses', address),
   deleteAddress: (userId, addressId) => (USE_MOCK ? mock.deleteAddress(userId, addressId) : http.delete(`/users/me/addresses/${addressId}`)),
   forgotPassword: (email) => (USE_MOCK ? mock.forgotPassword(email) : http.post('/auth/forgot-password', { email })),
+  resetPassword: (token, password) => (USE_MOCK ? mock.resetPassword() : http.post('/auth/reset-password', { token, password })),
 };

@@ -4,7 +4,7 @@ import AdminPageHeader from '../../../components/admin/AdminPageHeader/AdminPage
 import StatCard from '../../../components/admin/StatCard/StatCard';
 import BarChart from '../../../components/admin/BarChart/BarChart';
 import Loader from '../../../components/Loader/Loader';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { orderService } from '../../../services/orderService';
 import { productService } from '../../../services/productService';
 import { categoryService } from '../../../services/categoryService';
@@ -45,7 +45,7 @@ const Breakdown = ({ title, rows, labelKey = 'label', countKey = 'orders', count
 const Reports = () => {
   const [preset, setPreset] = useState('30d');
   const [custom, setCustom] = useState({ from: '', to: '' });
-  const { data, loading } = useAsync(async () => {
+  const { data, loading } = useAdminData(async () => {
     const [orders, products, categories] = await Promise.all([orderService.list(), productService.list({ admin: true }), categoryService.list({ includeInactive: true })]);
     return { orders, products, categories };
   }, []);

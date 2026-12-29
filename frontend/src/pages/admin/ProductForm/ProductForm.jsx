@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { FiArrowLeft, FiPlus, FiTrash2 } from 'react-icons/fi';
 import AdminPageHeader from '../../../components/admin/AdminPageHeader/AdminPageHeader';
 import ImageUploader from '../../../components/admin/ImageUploader/ImageUploader';
+import SeoPanel from '../../../components/admin/SeoPanel/SeoPanel';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
 import { useStore } from '../../../context/StoreContext';
@@ -17,7 +18,7 @@ const empty = (leadTimeDays) => ({
   price: '', salePrice: '', sku: '', stock: 0, lowStockThreshold: 3, available: true, leadTimeDays,
   featured: false, bestseller: false, isNew: true, status: 'draft', tags: '', colors: '', occasions: '',
   options: [], personalisation: { recipientName: true, messageCard: true, colourPreference: false, specialInstructions: true },
-  careInstructions: '', seoTitle: '', seoDescription: '',
+  careInstructions: '', seoTitle: '', seoDescription: '', focusKeyphrase: '', noindex: false,
 });
 
 const toList = (s) => (Array.isArray(s) ? s : String(s || '').split(',').map((x) => x.trim()).filter(Boolean));
@@ -41,6 +42,8 @@ const ProductForm = () => {
         .getById(id)
         .then((p) =>
           setForm({
+            focusKeyphrase: '',
+            noindex: false,
             ...p,
             salePrice: p.salePrice ?? '',
             stock: p.stock ?? 0,
@@ -260,16 +263,16 @@ const ProductForm = () => {
 
           <section className="card">
             <h3 className="card-title">SEO</h3>
-            <div className="form-group">
-              <label htmlFor="pf-seot">SEO title</label>
-              <input id="pf-seot" className="input" maxLength={70} placeholder={form.name} {...bind('seoTitle')} />
-              <span className="field-hint">{form.seoTitle.length}/70</span>
-            </div>
-            <div className="form-group">
-              <label htmlFor="pf-seod">SEO description</label>
-              <textarea id="pf-seod" className="textarea" rows={2} maxLength={160} {...bind('seoDescription')} />
-              <span className="field-hint">{form.seoDescription.length}/160</span>
-            </div>
+            <SeoPanel
+              value={{ title: form.seoTitle, description: form.seoDescription, keyphrase: form.focusKeyphrase, noindex: form.noindex }}
+              onChange={(v) => setForm((f) => ({ ...f, seoTitle: v.title, seoDescription: v.description, focusKeyphrase: v.keyphrase, noindex: v.noindex }))}
+              fallback={{ title: form.name || 'Product name', description: form.description }}
+              suffix=" | Mystic Blooms"
+              url={`${window.location.origin}/product/${form.slug || 'your-product'}`}
+              slug={form.slug}
+              content={form.description}
+              images={form.images}
+            />
           </section>
         </div>
 

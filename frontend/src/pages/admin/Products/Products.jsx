@@ -10,7 +10,7 @@ import Loader from '../../../components/Loader/Loader';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import { useAuth } from '../../../context/AuthContext';
 import { useStore } from '../../../context/StoreContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { productService } from '../../../services/productService';
 import { categoryService } from '../../../services/categoryService';
 import { exportCsv } from '../../../utils/exportCsv';
@@ -23,7 +23,7 @@ const Products = () => {
   const { user } = useAuth();
   const { refresh } = useStore();
   const navigate = useNavigate();
-  const { data, loading, reload } = useAsync(async () => {
+  const { data, loading, reload } = useAdminData(async () => {
     const [products, categories] = await Promise.all([productService.list({ admin: true, sort: 'newest' }), categoryService.list({ includeInactive: true })]);
     return { products, categories };
   }, []);

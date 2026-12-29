@@ -87,19 +87,29 @@ const ContentManager = () => {
 
   const saveDraft = async () => {
     setBusy(true);
-    await contentService.saveDraft(draft, user.email);
-    await load();
-    setBusy(false);
-    toast.success('Draft saved — not live yet');
+    try {
+      await contentService.saveDraft(draft, user.email);
+      await load();
+      toast.success('Draft saved — not live yet');
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const publish = async () => {
     setBusy(true);
-    await contentService.publish(draft, user.email);
-    await load();
-    await refresh();
-    setBusy(false);
-    toast.success('Published! Changes are live on the website 🌸');
+    try {
+      await contentService.publish(draft, user.email);
+      await load();
+      await refresh();
+      toast.success('Published! Changes are live on the website 🌸');
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const restore = async (i) => {

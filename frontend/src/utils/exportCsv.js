@@ -16,7 +16,23 @@ export const exportCsv = (rows, filename = 'export.csv') => {
   URL.revokeObjectURL(url);
 };
 
-/** Reads an image file into a data URL (used for mock uploads until object storage is wired up). */
+/** Resizes a photo before upload. PNG/WebP keep their transparency. */
+export const shrinkImage = async (file, maxSize = 1400) => {
+  const bitmap = await createImageBitmap(file).catch(() => {
+    throw new Error('Could not read that image. Please use a JPG, PNG or WebP file.');
+  });
+  const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const type = ['image/png', 'image/webp'].includes(file.type) ? 'image/webp' : 'image/jpeg';
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Could not process that image.'))), type, 0.85);
+  });
+};
+
+/** Reads an image file into a data URL (mock uploads and custom-order reference photos). */
 export const fileToDataUrl = (file, maxWidth = 900) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();

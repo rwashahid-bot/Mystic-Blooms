@@ -3,14 +3,14 @@ import { FiDownload } from 'react-icons/fi';
 import AdminPageHeader from '../../../components/admin/AdminPageHeader/AdminPageHeader';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import Loader from '../../../components/Loader/Loader';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { adminService } from '../../../services/adminService';
 import { exportCsv } from '../../../utils/exportCsv';
 import { formatDateTime } from '../../../utils/format';
 import './AuditLog.css';
 
 const AuditLog = () => {
-  const { data: log, loading } = useAsync(() => adminService.auditLog(), []);
+  const { data: log, loading } = useAdminData(() => adminService.auditLog(), []);
   const [entity, setEntity] = useState('');
   const [q, setQ] = useState('');
 

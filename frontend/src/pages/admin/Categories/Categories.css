@@ -45,3 +45,13 @@
   opacity: 0.3;
   cursor: not-allowed;
 }
+
+.categories-admin__seo {
+  margin-bottom: 16px;
+}
+
+.categories-admin__seo summary {
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}

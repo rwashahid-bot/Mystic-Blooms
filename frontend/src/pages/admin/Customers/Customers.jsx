@@ -7,7 +7,7 @@ import StatusBadge from '../../../components/StatusBadge/StatusBadge';
 import Modal from '../../../components/Modal/Modal';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { adminService } from '../../../services/adminService';
 import { exportCsv } from '../../../utils/exportCsv';
 import { formatDate, formatPrice } from '../../../utils/format';
@@ -15,7 +15,7 @@ import './Customers.css';
 
 const Customers = () => {
   const { user } = useAuth();
-  const { data: customers, loading, reload } = useAsync(() => adminService.customers(), []);
+  const { data: customers, loading, reload } = useAdminData(() => adminService.customers(), []);
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('spend');
   const [selected, setSelected] = useState(null);

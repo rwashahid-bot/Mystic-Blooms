@@ -1,13 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { authService } from '../services/authService';
-import { TOKEN_KEY } from '../services/http';
+import { SESSION_ENDED, TOKEN_KEY } from '../services/http';
 
 const AuthContext = createContext(null);
 
 // Admin sections a staff member can be granted. Owner (admin) always has all of them.
 export const ADMIN_PERMISSIONS = [
   'dashboard', 'orders', 'products', 'categories', 'inventory', 'customers', 'reviews',
-  'coupons', 'enquiries', 'content', 'reports', 'notifications', 'staff', 'settings', 'audit',
+  'coupons', 'enquiries', 'content', 'seo', 'google', 'reports', 'notifications', 'staff', 'settings', 'audit',
 ];
 
 export const AuthProvider = ({ children }) => {
@@ -21,8 +21,9 @@ export const AuthProvider = ({ children }) => {
     }
     try {
       setUser(await authService.me());
-    } catch {
-      localStorage.removeItem(TOKEN_KEY);
+    } catch (err) {
+      // Keep the login when the server is only unreachable for a moment
+      if (!err.isApiError || err.status === 401) localStorage.removeItem(TOKEN_KEY);
       setUser(null);
     } finally {
       setLoading(false);
@@ -32,6 +33,12 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     refreshUser();
   }, [refreshUser]);
+
+  useEffect(() => {
+    const end = () => setUser(null);
+    window.addEventListener(SESSION_ENDED, end);
+    return () => window.removeEventListener(SESSION_ENDED, end);
+  }, []);
 
   const handleAuth = ({ token, user: u }) => {
     localStorage.setItem(TOKEN_KEY, token);

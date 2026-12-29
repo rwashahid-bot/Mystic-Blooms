@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { isSeoManaged } from '../utils/seoTags';
 
-/** Sets document title and meta description (basic SEO for an SPA). */
+/** Sets a basic title and description until SeoManager applies the ones from the SEO settings. */
 export const usePageTitle = (title, description) => {
   useEffect(() => {
+    if (isSeoManaged()) return;
     document.title = title ? `${title} | Mystic Blooms` : 'Mystic Blooms | Handmade Chenille Flowers';
     if (description) {
       const meta = document.querySelector('meta[name="description"]');

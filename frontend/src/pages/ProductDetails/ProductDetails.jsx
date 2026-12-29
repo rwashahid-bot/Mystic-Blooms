@@ -19,6 +19,8 @@ import { useStore } from '../../context/StoreContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { calcUnitPrice } from '../../utils/pricing';
 import { formatPrice, formatDate } from '../../utils/format';
+import { USE_MOCK } from '../../services/http';
+import { toGaItem, track } from '../../utils/tracking';
 import './ProductDetails.css';
 
 const MESSAGE_LIMIT = 150;
@@ -52,6 +54,7 @@ const ProductDetails = () => {
       .then(async (p) => {
         if (!active) return;
         setProduct(p);
+        track('view_item', { currency: 'PKR', value: calcUnitPrice(p), items: [toGaItem({ ...p, options: {}, unitPrice: calcUnitPrice(p) })] });
         // Pre-select first value of required options
         const defaults = {};
         (p.options || []).forEach((o) => {
@@ -75,9 +78,9 @@ const ProductDetails = () => {
 
   usePageTitle(product?.seoTitle || product?.name, product?.seoDescription || product?.description);
 
-  // Product structured data for SEO
+  // Structured data in mock mode; with the backend SeoManager adds the complete version
   useEffect(() => {
-    if (!product) return undefined;
+    if (!product || !USE_MOCK) return undefined;
     const script = document.createElement('script');
     script.type = 'application/ld+json';
     script.text = JSON.stringify({

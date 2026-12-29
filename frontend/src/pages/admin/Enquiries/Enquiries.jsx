@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { enquiryService } from '../../../services/marketingService';
 import { formatDate, formatDateTime } from '../../../utils/format';
 import './Enquiries.css';
@@ -17,7 +17,7 @@ const STATUSES = ['new', 'replied', 'quoted', 'converted', 'closed'];
 
 const Enquiries = () => {
   const { user } = useAuth();
-  const { data: enquiries, loading, reload } = useAsync(() => enquiryService.list(), []);
+  const { data: enquiries, loading, reload } = useAdminData(() => enquiryService.list(), []);
   const [type, setType] = useState('');
   const [status, setStatus] = useState('');
   const [toDelete, setToDelete] = useState(null);

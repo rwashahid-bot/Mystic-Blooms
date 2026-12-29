@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { couponService } from '../../../services/marketingService';
 import { formatDate, formatPrice } from '../../../utils/format';
 import './Coupons.css';
@@ -17,7 +17,7 @@ const blank = { code: '', type: 'percent', value: 10, minOrder: 0, startDate: ''
 
 const Coupons = () => {
   const { user } = useAuth();
-  const { data: coupons, loading, reload } = useAsync(() => couponService.list(), []);
+  const { data: coupons, loading, reload } = useAdminData(() => couponService.list(), []);
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
 

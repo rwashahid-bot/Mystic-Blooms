@@ -7,7 +7,7 @@ import BarChart from '../../../components/admin/BarChart/BarChart';
 import StatusBadge from '../../../components/StatusBadge/StatusBadge';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { orderService } from '../../../services/orderService';
 import { productService } from '../../../services/productService';
 import { RANGE_PRESETS, filterByRange, resolveRange, salesByDay, summarize, topProducts } from '../../../utils/analytics';
@@ -20,7 +20,7 @@ const Dashboard = () => {
   const [preset, setPreset] = useState('30d');
   const [custom, setCustom] = useState({ from: '', to: '' });
 
-  const { data, loading } = useAsync(async () => {
+  const { data, loading } = useAdminData(async () => {
     const [orders, products] = await Promise.all([orderService.list(), hasPermission('inventory') ? productService.list({ admin: true }) : []]);
     return { orders, products };
   }, []);

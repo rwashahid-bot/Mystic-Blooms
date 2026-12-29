@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   FiGrid, FiShoppingCart, FiBox, FiFolder, FiLayers, FiUsers, FiStar, FiTag, FiMessageSquare,
-  FiEdit3, FiBarChart2, FiBell, FiShield, FiSettings, FiList, FiExternalLink,
+  FiEdit3, FiBarChart2, FiBell, FiShield, FiSettings, FiList, FiExternalLink, FiSearch, FiActivity,
 } from 'react-icons/fi';
 import Logo from '../../Logo/Logo';
 import { useAuth } from '../../../context/AuthContext';
@@ -23,6 +23,8 @@ export const ADMIN_NAV = [
   { to: '/admin/coupons', label: 'Coupons', icon: FiTag, perm: 'coupons' },
   { section: 'Store' },
   { to: '/admin/content', label: 'Website CMS', icon: FiEdit3, perm: 'content' },
+  { to: '/admin/seo', label: 'SEO', icon: FiSearch, perm: 'seo' },
+  { to: '/admin/google', label: 'Google', icon: FiActivity, perm: 'google' },
   { to: '/admin/reports', label: 'Reports', icon: FiBarChart2, perm: 'reports' },
   { to: '/admin/staff', label: 'Staff & Roles', icon: FiShield, perm: 'staff' },
   { to: '/admin/settings', label: 'Settings', icon: FiSettings, perm: 'settings' },
@@ -47,7 +49,7 @@ const AdminSidebar = ({ open, onClose, badges = {} }) => {
       <div className={`admin-sidebar__backdrop ${open ? 'is-open' : ''}`} onClick={onClose} aria-hidden="true" />
       <aside className={`admin-sidebar ${open ? 'is-open' : ''}`}>
         <div className="admin-sidebar__brand">
-          <Logo to="/admin" size="sm" light />
+          <Logo to="/" size="sm" light />
           <span>Admin</span>
         </div>
         <nav aria-label="Admin">

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import AdminSidebar from '../../components/admin/AdminSidebar/AdminSidebar';
 import AdminTopbar from '../../components/admin/AdminTopbar/AdminTopbar';
+import ErrorBoundary from '../../components/ErrorBoundary/ErrorBoundary';
 import { useAdminAlerts } from '../../hooks/useAdminAlerts';
 import './AdminLayout.css';
 
@@ -29,7 +30,9 @@ const AdminLayout = () => {
       <div className="admin-layout__main">
         <AdminTopbar onMenu={() => setMenuOpen(true)} alerts={alerts} />
         <main className="admin-layout__content">
-          <Outlet context={{ alerts, reloadAlerts: reload }} />
+          <ErrorBoundary key={location.pathname}>
+            <Outlet context={{ alerts, reloadAlerts: reload }} />
+          </ErrorBoundary>
         </main>
       </div>
     </div>

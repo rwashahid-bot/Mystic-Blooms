@@ -6,7 +6,7 @@ import StatusBadge from '../../../components/StatusBadge/StatusBadge';
 import Loader from '../../../components/Loader/Loader';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import { useStore } from '../../../context/StoreContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { orderService } from '../../../services/orderService';
 import { exportCsv } from '../../../utils/exportCsv';
 import { toISODate } from '../../../utils/dates';
@@ -19,7 +19,7 @@ const PAGE_SIZE = 15;
 const Orders = () => {
   const { settings } = useStore();
   const [params] = useSearchParams();
-  const { data: orders, loading } = useAsync(() => orderService.list(), []);
+  const { data: orders, loading } = useAdminData(() => orderService.list(), []);
   const [filters, setFilters] = useState({ q: '', status: params.get('status') || '', payment: '', city: '', from: '', to: '' });
   const [page, setPage] = useState(1);
 

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { FiUpload, FiX, FiStar, FiChevronLeft, FiChevronRight, FiLink } from 'react-icons/fi';
-import { fileToDataUrl } from '../../../utils/exportCsv';
+import { uploadImage } from '../../../services/uploadService';
 import './ImageUploader.css';
 
 /**
  * Multi-image manager: upload, add by URL, reorder, set primary (first), alt text.
- * images: [{ url, alt }]. In production replace fileToDataUrl with an upload to object storage.
+ * images: [{ url, alt }]
  */
 const ImageUploader = ({ images = [], onChange, multiple = true, max = 8 }) => {
   const [url, setUrl] = useState('');
@@ -25,9 +25,11 @@ const ImageUploader = ({ images = [], onChange, multiple = true, max = 8 }) => {
           toast.error(`${f.name} is larger than 5 MB`);
           continue;
         }
-        added.push({ url: await fileToDataUrl(f), alt: '' });
+        added.push({ url: await uploadImage(f), alt: '' });
       }
-      onChange(multiple ? [...images, ...added] : added.slice(0, 1));
+      if (added.length) onChange(multiple ? [...images, ...added] : added.slice(0, 1));
+    } catch (err) {
+      toast.error(err.message);
     } finally {
       setBusy(false);
     }

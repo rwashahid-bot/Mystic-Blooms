@@ -15,11 +15,12 @@ import { calcTotals } from '../../utils/pricing';
 import { getEarliestDeliveryDate, getRequiredLeadTime, validateDeliveryDate } from '../../utils/dates';
 import { isValidEmail, isValidPkPhone } from '../../utils/validators';
 import { formatDate, formatPrice, optionsToText } from '../../utils/format';
+import { toGaItem, track } from '../../utils/tracking';
 import './Checkout.css';
 
 const Checkout = () => {
   usePageTitle('Checkout');
-  const { items, subtotal, clearCart } = useCart();
+  const { items, subtotal, clearCart, syncCart } = useCart();
   const { settings } = useStore();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -50,9 +51,17 @@ const Checkout = () => {
   const [capacity, setCapacity] = useState({});
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  // Sent with the order, so a double click or a retry never creates two orders
+  const [requestId] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`);
 
   useEffect(() => {
     orderService.capacity().then(setCapacity).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (items.length) track('begin_checkout', { currency: 'PKR', value: subtotal, items: items.map(toGaItem) });
+    // Once per visit to the checkout page
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const earliest = getEarliestDeliveryDate(items, settings);
@@ -102,6 +111,8 @@ const Checkout = () => {
     setSubmitting(true);
     try {
       const order = await orderService.create({
+        requestId,
+        expectedTotal: totals.total,
         customerId: user?.role === 'customer' ? user._id : null,
         customer: { name: form.name.trim(), phone: form.phone, email: form.email.trim() },
         shipping: {
@@ -119,11 +130,18 @@ const Checkout = () => {
         couponCode: coupon?.code || '',
         payment: { method: form.paymentMethod, reference: form.paymentReference.trim() },
       });
+      track('purchase', { transaction_id: order.orderNumber, currency: 'PKR', value: order.total, shipping: order.deliveryFee, coupon: order.couponCode || undefined, items: order.items.map(toGaItem) });
       clearCart();
       navigate(`/order-confirmation/${order.orderNumber}`, { state: { order }, replace: true });
     } catch (err) {
-      toast.error(err.message);
+      toast.error(err.message, { duration: 6000 });
       setSubmitting(false);
+      // Something changed since the cart was filled: show the current prices, stock and dates
+      if ([404, 409].includes(err.status)) {
+        const gone = await syncCart();
+        if (gone.length) toast(`Removed from your cart: ${gone.join(', ')}`, { icon: 'ℹ️' });
+        orderService.capacity().then(setCapacity).catch(() => {});
+      }
     }
   };
 

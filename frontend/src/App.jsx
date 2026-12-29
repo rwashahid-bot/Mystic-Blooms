@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { ProtectedRoute, AdminRoute, ScrollToTop } from './routes/guards';
 import Loader from './components/Loader/Loader';
+import SeoManager from './components/SeoManager/SeoManager';
 
 // Layouts
 import MainLayout from './layouts/MainLayout/MainLayout';
@@ -24,6 +25,7 @@ import CustomOrder from './pages/CustomOrder/CustomOrder';
 import Login from './pages/Login/Login';
 import Register from './pages/Register/Register';
 import ForgotPassword from './pages/ForgotPassword/ForgotPassword';
+import ResetPassword from './pages/ResetPassword/ResetPassword';
 import Profile from './pages/Account/Profile/Profile';
 import Addresses from './pages/Account/Addresses/Addresses';
 import MyOrders from './pages/Account/MyOrders/MyOrders';
@@ -45,6 +47,8 @@ const Reviews = lazy(() => import('./pages/admin/Reviews/Reviews'));
 const Coupons = lazy(() => import('./pages/admin/Coupons/Coupons'));
 const Enquiries = lazy(() => import('./pages/admin/Enquiries/Enquiries'));
 const ContentManager = lazy(() => import('./pages/admin/ContentManager/ContentManager'));
+const Seo = lazy(() => import('./pages/admin/Seo/Seo'));
+const Google = lazy(() => import('./pages/admin/Google/Google'));
 const Reports = lazy(() => import('./pages/admin/Reports/Reports'));
 const Notifications = lazy(() => import('./pages/admin/Notifications/Notifications'));
 const Staff = lazy(() => import('./pages/admin/Staff/Staff'));
@@ -56,6 +60,7 @@ const guard = (permission, el) => <AdminRoute permission={permission}>{el}</Admi
 const App = () => (
   <>
     <ScrollToTop />
+    <SeoManager />
     <Suspense fallback={<Loader fullPage />}>
       <Routes>
         {/* ---------- Customer website ---------- */}
@@ -76,6 +81,7 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route
             path="/account"
@@ -117,6 +123,8 @@ const App = () => (
           <Route path="coupons" element={guard('coupons', <Coupons />)} />
           <Route path="enquiries" element={guard('enquiries', <Enquiries />)} />
           <Route path="content" element={guard('content', <ContentManager />)} />
+          <Route path="seo" element={guard('seo', <Seo />)} />
+          <Route path="google" element={guard('google', <Google />)} />
           <Route path="reports" element={guard('reports', <Reports />)} />
           <Route path="notifications" element={guard('notifications', <Notifications />)} />
           <Route path="staff" element={guard('staff', <Staff />)} />

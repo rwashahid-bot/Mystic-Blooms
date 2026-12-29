@@ -1,0 +1,77 @@
+@import '../Seo/Seo.css';
+
+.google-admin__days {
+  width: auto;
+  padding: 8px 12px;
+}
+
+.google-admin__heading {
+  margin: 26px 0 14px;
+  font-size: 1.25rem;
+}
+
+.google-admin__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.google-admin__chart {
+  margin-bottom: 20px;
+}
+
+.google-admin__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.google-admin__label,
+.google-admin__note {
+  overflow-wrap: anywhere;
+}
+
+.google-admin__note {
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+}
+
+.google-admin__speed {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.google-admin__scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+  text-align: center;
+}
+
+.google-admin__scores strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.google-admin__scores .is-good strong { color: var(--color-success); }
+.google-admin__scores .is-ok strong { color: var(--color-warning); }
+.google-admin__scores .is-bad strong { color: var(--color-danger); }
+
+.google-admin__metrics div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 860px) {
+  .google-admin__grid,
+  .google-admin__speed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

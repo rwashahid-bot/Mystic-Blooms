@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { reviewService } from '../../../services/marketingService';
 import { productService } from '../../../services/productService';
 import { formatDate } from '../../../utils/format';
@@ -16,7 +16,7 @@ import './Reviews.css';
 
 const Reviews = () => {
   const { user } = useAuth();
-  const { data, loading, reload } = useAsync(async () => {
+  const { data, loading, reload } = useAdminData(async () => {
     const [reviews, products] = await Promise.all([reviewService.list(), productService.list({ admin: true })]);
     return { reviews, products };
   }, []);

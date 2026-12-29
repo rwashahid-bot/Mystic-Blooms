@@ -6,7 +6,7 @@ import Modal from '../../../components/Modal/Modal';
 import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import Loader from '../../../components/Loader/Loader';
 import { useAuth, ADMIN_PERMISSIONS } from '../../../context/AuthContext';
-import { useAsync } from '../../../hooks/useAsync';
+import { useAdminData } from '../../../hooks/useAdminData';
 import { adminService } from '../../../services/adminService';
 import { formatDate } from '../../../utils/format';
 import { isValidEmail } from '../../../utils/validators';
@@ -17,7 +17,7 @@ const SENSITIVE = ['staff', 'settings', 'audit'];
 
 const Staff = () => {
   const { user } = useAuth();
-  const { data: staff, loading, reload } = useAsync(() => adminService.staff(), []);
+  const { data: staff, loading, reload } = useAdminData(() => adminService.staff(), []);
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
 
