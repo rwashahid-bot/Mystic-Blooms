@@ -7,7 +7,7 @@ const Shop = () => {
   usePageTitle('Shop All Flowers', 'Browse handmade chenille bouquets, single stems, baskets and gifts.');
   return (
     <div className="shop">
-      <PageHeader title="Shop All Blooms" subtitle="Every flower is handmade from soft chenille stems — they never wilt." breadcrumbs={[{ label: 'Shop' }]} />
+      <PageHeader title="Shop Handmade Flowers" subtitle="Every flower is handmade from soft chenille stems — they never wilt." breadcrumbs={[{ label: 'Shop' }]} />
       <section className="container shop__body">
         <ProductBrowser />
       </section>

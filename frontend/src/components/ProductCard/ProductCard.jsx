@@ -20,7 +20,7 @@ const ProductCard = ({ product }) => {
   return (
     <article className="product-card">
       <Link to={`/product/${product.slug}`} className="product-card__media">
-        <ProductImage src={product.images?.[0]} alt={product.name} color={product.color} rounded={false} />
+        <ProductImage src={product.images?.[0]} alt={`${product.name}, handmade chenille flowers`} color={product.color} rounded={false} />
         <div className="product-card__tags">
           {onSale && <span className="product-card__tag product-card__tag--sale">Sale</span>}
           {product.isNew && <span className="product-card__tag">New</span>}

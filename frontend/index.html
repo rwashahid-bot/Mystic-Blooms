@@ -1,19 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-PK">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta data-seo name="description" content="Mystic Blooms — handmade chenille-stem flowers from Rawalpindi, delivered nationwide across Pakistan." />
-    <meta data-seo property="og:title" content="Mystic Blooms" />
-    <meta data-seo property="og:description" content="Handmade chenille-stem bouquets, baskets and gifts. Nationwide delivery." />
+    <title>Mystic Blooms | Handmade Flowers in Islamabad, Pakistan</title>
+
+    <!-- Default search and share tags. middleware.js and SeoManager replace every data-seo tag with the
+         current page's own. No canonical here: it would point every page to the home page. -->
+    <meta data-seo name="description" content="Mystic Blooms makes chenille (pipe cleaner) flower bouquets, baskets and gifts that never wilt. Handmade in Islamabad, delivered across Pakistan." />
+    <meta data-seo property="og:type" content="website" />
+    <meta data-seo property="og:locale" content="en_PK" />
+    <meta data-seo property="og:site_name" content="Mystic Blooms" />
+    <meta data-seo property="og:title" content="Mystic Blooms | Handmade Flowers in Islamabad, Pakistan" />
+    <meta data-seo property="og:description" content="Chenille flower bouquets, baskets and gifts that never wilt. Handmade in Islamabad, delivered across Pakistan." />
+    <meta data-seo property="og:image" content="https://www.mysticblooms.store/og-image.png" />
+    <meta data-seo property="og:image:alt" content="Mystic Blooms, handmade chenille flowers that never wilt" />
+    <meta data-seo name="twitter:card" content="summary_large_image" />
+
+    <!-- What the business is, in the form Google reads. Add the real phone and street address in Admin > Settings. -->
+    <script data-seo type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Florist",
+        "@id": "https://www.mysticblooms.store/#business",
+        "name": "Mystic Blooms",
+        "alternateName": ["MysticBlooms", "Mystic Blooms Pakistan", "Mystic Blooms Islamabad"],
+        "url": "https://www.mysticblooms.store/",
+        "logo": "https://www.mysticblooms.store/logo.png",
+        "image": "https://www.mysticblooms.store/og-image.png",
+        "description": "Handmade chenille (pipe cleaner) flower bouquets, single stems, flower baskets and gift boxes that never wilt.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
+        "areaServed": { "@type": "Country", "name": "Pakistan" },
+        "currenciesAccepted": "PKR",
+        "sameAs": ["https://www.instagram.com/mystic.blooms_"]
+      }
+    </script>
+
+    <!-- Icons and app name -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Mystic Blooms" />
+    <meta name="apple-mobile-web-app-title" content="Mystic Blooms" />
+    <meta name="theme-color" content="#a64d6a" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <title>Mystic Blooms | Handmade Chenille Flowers</title>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Read by search engines and AI assistants that do not run JavaScript. middleware.js swaps in the current page's text. -->
+    <noscript>
+      <h1>Mystic Blooms: handmade flowers in Islamabad, Pakistan</h1>
+      <p>Mystic Blooms is a flower studio in Islamabad. We shape chenille stems, also called pipe cleaners, into roses, tulips, peonies, sunflowers and daisies by hand. They need no water and never wilt.</p>
+      <h2>What we make</h2>
+      <ul>
+        <li><a href="/category/bouquets">Handmade flower bouquets</a></li>
+        <li><a href="/category/single-stems">Single roses, tulips and sunflowers</a></li>
+        <li><a href="/category/flower-baskets">Flower baskets</a></li>
+        <li><a href="/category/gift-arrangements">Flower gift boxes and Eid hampers</a></li>
+        <li><a href="/custom-order">Custom bouquets in your own colours</a></li>
+      </ul>
+      <h2>Occasions and delivery</h2>
+      <ul>
+        <li><a href="/flower-delivery-islamabad">Flower delivery in Islamabad and Rawalpindi</a></li>
+        <li><a href="/birthday-flowers">Birthday flowers and gifts</a></li>
+        <li><a href="/anniversary-flowers">Anniversary flowers and roses</a></li>
+        <li><a href="/pipe-cleaner-flowers">Pipe cleaner flowers in Pakistan</a></li>
+      </ul>
+      <p>We deliver across Pakistan, including Lahore, Karachi, Peshawar, Faisalabad and Multan. <a href="/faqs">Read the FAQs</a> or <a href="/contact">contact us</a>. Please turn on JavaScript to place an order.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

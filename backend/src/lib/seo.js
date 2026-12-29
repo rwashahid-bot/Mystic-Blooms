@@ -7,9 +7,9 @@ import { seedCms, seedSettings } from '../seed/defaults.js';
 
 export const SEPARATORS = ['|', '–', '—', '·', '»'];
 export const SEO_DEFAULTS = {
-  siteName: 'Mystic Blooms', separator: '|', homeTitle: 'Mystic Blooms | Handmade Chenille Flowers',
+  siteName: 'Mystic Blooms', separator: '|', homeTitle: 'Mystic Blooms | Handmade Flowers in Islamabad, Pakistan',
   productTitle: '%title% %sep% %sitename%', categoryTitle: '%title% %sep% %sitename%', pageTitle: '%title% %sep% %sitename%',
-  defaultDescription: 'Handmade chenille-stem bouquets, baskets and gifts from Rawalpindi, delivered nationwide across Pakistan.',
+  defaultDescription: 'Mystic Blooms makes chenille (pipe cleaner) flower bouquets, baskets and gifts that never wilt. Handmade in Islamabad, delivered across Pakistan.',
   defaultImage: '', socialProfiles: [], hideFromSearch: false, pages: {},
 };
 export const GOOGLE_DEFAULTS = { ga4MeasurementId: '', gtmId: '', siteVerification: '', ga4PropertyId: '', searchConsoleSite: '' };
@@ -17,12 +17,17 @@ export const GOOGLE_DEFAULTS = { ga4MeasurementId: '', gtmId: '', siteVerificati
 /** Editable pages. Policies are added from the CMS. */
 export const PAGES = {
   '/': { title: '', description: '' },
-  '/shop': { title: 'Shop All Flowers', description: 'Browse handmade chenille bouquets, single stems, baskets and gifts.' },
-  '/custom-order': { title: 'Custom Order Request', description: 'Request a custom handmade chenille bouquet designed just for you.' },
-  '/about': { title: 'About Us', description: 'The story behind Mystic Blooms, handmade chenille flowers from Rawalpindi.' },
-  '/faqs': { title: 'FAQs', description: 'Answers about booking, delivery, payment and caring for chenille flowers.' },
-  '/contact': { title: 'Contact Us', description: 'Get in touch by WhatsApp, phone or email for questions and bulk orders.' },
+  '/shop': { title: 'Buy Handmade Flowers Online in Pakistan', description: 'Shop handmade chenille bouquets, single roses, flower baskets and gift boxes that never wilt. Made in Islamabad, delivered across Pakistan.' },
+  '/custom-order': { title: 'Custom Flower Bouquet Order', description: 'Request a custom chenille bouquet in your own colours, flowers and budget. Handmade by Mystic Blooms in Islamabad, delivered across Pakistan.' },
+  '/about': { title: 'About Our Islamabad Flower Studio', description: 'The story behind Mystic Blooms, a small Islamabad studio making chenille flowers by hand, petal by petal, for customers across Pakistan.' },
+  '/faqs': { title: 'Chenille Flower FAQs', description: 'Answers about ordering handmade chenille flowers from Mystic Blooms: booking time, delivery in Pakistan, payment, gifts and flower care.' },
+  '/contact': { title: 'Contact Us in Islamabad', description: 'Contact Mystic Blooms in Islamabad by WhatsApp, phone or email for handmade flower orders, custom bouquets, gifts and bulk orders.' },
   '/track-order': { title: 'Track Your Order', description: 'Check the status of your order with your order number and mobile number.' },
+  // Landing pages: the visible text is in frontend/src/data/landingPages.js
+  '/flower-delivery-islamabad': { title: 'Flower & Bouquet Delivery in Islamabad', description: 'Send handmade flowers in Islamabad and Rawalpindi. Bouquets, baskets and gifts that never wilt, with cash on delivery available.' },
+  '/pipe-cleaner-flowers': { title: 'Pipe Cleaner Flowers & Bouquet Price in Pakistan', description: 'See prices for handmade pipe cleaner flowers and bouquets in Pakistan. Single stems, bouquets, baskets and custom designs, made in Islamabad.' },
+  '/birthday-flowers': { title: 'Birthday Flowers & Gifts', description: 'Handmade birthday bouquets, flower baskets and gift boxes that never wilt. Add a message card and send them anywhere in Pakistan.' },
+  '/anniversary-flowers': { title: 'Anniversary Flowers & Roses', description: 'Handmade chenille roses and bouquets for anniversaries. Romantic flowers that never wilt, made in Islamabad and delivered across Pakistan.' },
 };
 const PRIVATE = { '/cart': 'Your Cart', '/checkout': 'Checkout', '/order-confirmation': 'Order Confirmed', '/login': 'Log In', '/register': 'Create Account', '/forgot-password': 'Reset Password', '/reset-password': 'Choose a New Password', '/account': 'My Account', '/admin': 'Admin' };
 
@@ -60,12 +65,12 @@ export const resolvePage = async (rawPath) => {
   if (redirect) return { path, status: 301, redirect: redirect.to };
 
   const seo = await loadSeo();
-  const make = ({ title, description, image, noindex, type = 'website', status = 200, jsonLd = [], canonical = true }) => ({
+  const make = ({ title, description, text, image, noindex, type = 'website', status = 200, jsonLd = [], canonical = true }) => ({
     path, status, title,
     description: shorten(description || seo.defaultDescription),
     canonical: canonical && status === 200 ? `${site}${encodeURI(path === '/' ? '/' : path)}` : '',
     robots: noindex || seo.hideFromSearch || status !== 200 ? 'noindex, follow' : 'index, follow, max-image-preview:large',
-    image: image || seo.defaultImage || '', type, siteName: seo.siteName, jsonLd,
+    image: image || seo.defaultImage || `${site}/og-image.png`, text: text || description || seo.defaultDescription, type, siteName: seo.siteName, jsonLd,
   });
   const notFound = () => make({ title: fillTitle(seo.pageTitle, 'Page Not Found', seo), status: 404 });
   const crumbs = (...items) => ({
@@ -85,7 +90,7 @@ export const resolvePage = async (rawPath) => {
     const reviews = await (await col('reviews')).find({ productId: String(p._id), status: 'approved' }).sort({ createdAt: -1 }).toArray();
     const inStock = p.available && (p.type !== 'ready-made' || (p.stock ?? 0) > 0);
     return make({
-      title: fillTitle(seo.productTitle, p.seoTitle || p.name, seo), description: p.seoDescription || p.description, image: p.ogImage || p.images?.[0], noindex: p.noindex, type: 'product',
+      title: fillTitle(seo.productTitle, p.seoTitle || p.name, seo), description: p.seoDescription || p.description, image: p.ogImage || p.images?.[0], noindex: p.noindex, type: 'product', text: `${p.description}\n\nPKR ${basePrice(p)}`,
       jsonLd: [
         {
           '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, sku: p.sku || undefined, image: p.images?.length ? p.images : undefined, category: category.name,
@@ -104,27 +109,30 @@ export const resolvePage = async (rawPath) => {
   if (section === 'category' && slug && !extra) {
     const c = await (await col('categories')).findOne({ slug, active: true });
     if (!c) return notFound();
-    return make({ title: fillTitle(seo.categoryTitle, c.seoTitle || c.name, seo), description: c.seoDescription || c.description, image: c.ogImage || c.image, noindex: c.noindex, jsonLd: [crumbs(['Shop', '/shop'], [c.name, path])] });
+    return make({ title: fillTitle(seo.categoryTitle, c.seoTitle || c.name, seo), description: c.seoDescription || c.description, text: c.description, image: c.ogImage || c.image, noindex: c.noindex, jsonLd: [crumbs(['Shop', '/shop'], [c.name, path])] });
   }
 
   const cms = (await getSingleton('cms', { published: seedCms })).published;
   const policy = section === 'policies' && slug && !extra && Object.hasOwn(cms.policies, slug) ? cms.policies[slug] : null;
-  const base = Object.hasOwn(PAGES, path) ? PAGES[path] : policy && { title: policy.title, description: policy.content };
+  const base = Object.hasOwn(PAGES, path) ? PAGES[path] : policy && { title: policy.title, description: policy.content, text: policy.content };
   if (!base) return notFound();
   const own = (Object.hasOwn(seo.pages, path) && seo.pages[path]) || {};
 
   if (path === '/') {
     const settings = await getSingleton('settings', seedSettings);
     const { contact } = settings;
+    // The store starts with sample contact details. Never give those to Google as real ones.
+    const phone = /0{6}/.test(contact.phone) ? undefined : contact.phone || undefined;
+    const email = contact.email === seedSettings.contact.email ? undefined : contact.email || undefined;
     return make({
       title: own.title || seo.homeTitle, description: own.description || seo.defaultDescription, image: own.image || cms.hero.image, noindex: own.noindex,
       jsonLd: [
         {
-          '@context': 'https://schema.org', '@type': 'Florist', '@id': `${site}/#business`, name: settings.businessName, url: `${site}/`, description: seo.defaultDescription, currenciesAccepted: 'PKR',
-          logo: settings.logoUrl || undefined, image: settings.logoUrl || seo.defaultImage || undefined, telephone: contact.phone || undefined, email: contact.email || undefined,
-          address: { '@type': 'PostalAddress', addressLocality: contact.address, addressCountry: 'PK' }, areaServed: 'PK', sameAs: [...new Set([contact.instagram, ...seo.socialProfiles].filter(Boolean))],
+          '@context': 'https://schema.org', '@type': 'Florist', '@id': `${site}/#business`, name: settings.businessName, alternateName: ['MysticBlooms', 'Mystic Blooms Pakistan', 'Mystic Blooms Islamabad'], url: `${site}/`, description: seo.defaultDescription, currenciesAccepted: 'PKR',
+          logo: settings.logoUrl || `${site}/logo.png`, image: seo.defaultImage || `${site}/og-image.png`, telephone: phone, email,
+          address: postalAddress(contact.address), areaServed: [...settings.deliveryZones.filter((z) => z.city !== 'Other').map((z) => ({ '@type': 'City', name: z.city })), { '@type': 'Country', name: 'Pakistan' }], sameAs: [...new Set([contact.instagram, ...seo.socialProfiles].filter(Boolean))],
         },
-        { '@context': 'https://schema.org', '@type': 'WebSite', name: seo.siteName, url: `${site}/` },
+        { '@context': 'https://schema.org', '@type': 'WebSite', name: seo.siteName, alternateName: ['MysticBlooms', 'mysticblooms.store'], url: `${site}/` },
       ],
     });
   }
@@ -132,7 +140,27 @@ export const resolvePage = async (rawPath) => {
   if (path === '/faqs' && cms.faqs.length) {
     jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cms.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   }
-  return make({ title: fillTitle(seo.pageTitle, own.title || base.title, seo), description: own.description || base.description, image: own.image, noindex: own.noindex, jsonLd });
+  return make({ title: fillTitle(seo.pageTitle, own.title || base.title, seo), description: own.description || base.description, text: path === '/about' ? cms.about.story : base.text, image: own.image, noindex: own.noindex, jsonLd });
+};
+
+/** "House 1, Street 2, Islamabad, Pakistan" → schema.org address */
+const postalAddress = (address = '') => {
+  const parts = address.split(',').map((x) => x.trim()).filter((x) => x && !/^pakistan$/i.test(x));
+  const city = parts.pop();
+  return { '@type': 'PostalAddress', streetAddress: parts.join(', ') || undefined, addressLocality: city, addressCountry: 'PK' };
+};
+
+/** Links shown to crawlers that do not run JavaScript (Bing, AI assistants, link previews). */
+export const crawlLinks = async (path) => {
+  const categories = await (await col('categories')).find({ active: true }).sort({ order: 1 }).toArray();
+  const current = categories.find((c) => path === `/category/${c.slug}`);
+  const filter = current ? [String(current._id)] : ['/', '/shop'].includes(path) ? categories.map((c) => String(c._id)) : [];
+  const products = filter.length ? await (await col('products')).find({ status: 'published', category: { $in: filter } }, { projection: { name: 1, slug: 1 } }).limit(200).toArray() : [];
+  return [
+    ...Object.entries(PAGES).map(([p, x]) => ({ name: x.title || 'Home', path: p })),
+    ...categories.map((c) => ({ name: c.name, path: `/category/${c.slug}` })),
+    ...products.map((p) => ({ name: p.name, path: `/product/${p.slug}` })),
+  ];
 };
 
 const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);

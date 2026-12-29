@@ -20,7 +20,7 @@ export const seedStore = async ({ admin, sampleProducts = true } = {}) => {
   if (!(await categories.countDocuments())) {
     const ids = {};
     for (const { _id, ...c } of seedCategories) {
-      ids[_id] = String((await categories.insertOne({ ...c, seoTitle: '', seoDescription: '', createdAt: now, updatedAt: now })).insertedId);
+      ids[_id] = String((await categories.insertOne({ ...c, createdAt: now, updatedAt: now })).insertedId);
     }
     done.push(`${seedCategories.length} categories`);
     const products = await col('products');

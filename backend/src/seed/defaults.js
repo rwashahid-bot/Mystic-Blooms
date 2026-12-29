@@ -17,7 +17,7 @@ export const seedSettings = {
     phone: '+92 300 0000000',
     email: 'hello@mysticblooms.pk',
     instagram: 'https://www.instagram.com/mystic.blooms_',
-    address: 'Rawalpindi, Pakistan',
+    address: 'Islamabad, Pakistan',
     hours: 'Mon – Sat, 11:00 AM – 8:00 PM',
     responseTime: 'We usually reply within a few hours.',
   },
@@ -51,10 +51,10 @@ export const seedCms = {
     text: '🌸 Please book at least 2 weeks in advance • Nationwide delivery across Pakistan 🌸',
   },
   hero: {
-    eyebrow: "Rawalpindi's chenille-stem flower studio",
-    heading: 'Flowers that never wilt, made by hand with love',
+    eyebrow: "Islamabad's handmade chenille flower studio",
+    heading: 'Handmade flowers that never wilt',
     subheading:
-      'Bouquets, baskets and keepsakes twisted stem by stem from soft chenille — made to order and delivered anywhere in Pakistan.',
+      'Chenille (pipe cleaner) bouquets, flower baskets and gifts, twisted stem by stem in Islamabad and delivered anywhere in Pakistan.',
     image: '',
     buttonText: 'Shop Now',
     buttonLink: '/shop',
@@ -62,7 +62,7 @@ export const seedCms = {
   about: {
     title: 'Our Story',
     story:
-      'Mystic Blooms began with a handful of fuzzy chenille stems and a wish to make flowers that last forever. Every petal is shaped, twisted and arranged by hand in our small studio in Rawalpindi.\n\nBecause each piece is handmade, no two bouquets are exactly alike. We take bookings around two weeks ahead so that every order gets the time and care it deserves.',
+      'Mystic Blooms began with a handful of fuzzy chenille stems and a wish to make flowers that last forever. Every petal is shaped, twisted and arranged by hand in our small studio in Islamabad.\n\nBecause each piece is handmade, no two bouquets are exactly alike. We take bookings around two weeks ahead so that every order gets the time and care it deserves.',
     process: [
       { title: 'You choose', text: 'Pick a design or tell us your idea, colours and occasion.' },
       { title: 'We craft', text: 'Each stem is shaped by hand — petals, leaves and wrapping.' },
@@ -72,7 +72,9 @@ export const seedCms = {
   },
   faqs: [
     { q: 'How far in advance should I order?', a: 'We recommend booking at least 2 weeks in advance because every piece is handmade. Checkout only shows dates we can prepare in time.' },
-    { q: 'Do you deliver outside Rawalpindi?', a: 'Yes! We deliver nationwide across Pakistan. Delivery fees depend on your city and are shown at checkout.' },
+    { q: 'What are chenille flowers?', a: 'They are flowers shaped by hand from soft, fuzzy chenille stems, also known as pipe cleaner flowers. They look full and colourful, and they never wilt.' },
+    { q: 'Where is Mystic Blooms located?', a: 'We are based in Islamabad, Pakistan. You can order on this website and we deliver to your door.' },
+    { q: 'Do you deliver outside Islamabad?', a: 'Yes! We deliver nationwide across Pakistan, including Rawalpindi, Lahore, Karachi, Peshawar, Faisalabad and Multan. Delivery fees depend on your city and are shown at checkout.' },
     { q: 'Do chenille flowers need water or care?', a: 'No water needed. Keep them away from direct sunlight and moisture, and gently dust them with a soft brush.' },
     { q: 'Can I request a custom design?', a: 'Absolutely. Use our Custom Order form to share colours, budget, occasion and reference photos and we will send you a quote.' },
     { q: 'Which payment methods do you accept?', a: 'Cash on Delivery, Bank Transfer, Easypaisa and JazzCash. For transfers, share your transaction reference at checkout.' },
@@ -83,7 +85,7 @@ export const seedCms = {
     delivery: {
       title: 'Delivery & Shipping Policy',
       content:
-        'We deliver nationwide across Pakistan through trusted courier partners.\n\n• Rawalpindi & Islamabad: 1–2 working days after dispatch.\n• Other cities: 2–6 working days after dispatch.\n\nDelivery charges are calculated by city and shown before you place your order.\n\nIf the recipient is unavailable, the courier will attempt re-delivery. Additional charges may apply for a third attempt or address changes after dispatch.',
+        'We deliver nationwide across Pakistan through trusted courier partners.\n\n• Islamabad & Rawalpindi: 1–2 working days after dispatch.\n• Other cities: 2–6 working days after dispatch.\n\nDelivery charges are calculated by city and shown before you place your order.\n\nIf the recipient is unavailable, the courier will attempt re-delivery. Additional charges may apply for a third attempt or address changes after dispatch.',
     },
     refund: {
       title: 'Cancellation & Refund Policy',
@@ -109,11 +111,11 @@ export const seedCms = {
 };
 
 export const seedCategories = [
-  { _id: 'cat-bouquets', name: 'Bouquets', slug: 'bouquets', description: 'Hand-wrapped bouquets for every occasion.', image: '', order: 1, active: true },
-  { _id: 'cat-stems', name: 'Single Stems', slug: 'single-stems', description: 'A single everlasting bloom — simple and sweet.', image: '', order: 2, active: true },
-  { _id: 'cat-baskets', name: 'Flower Baskets', slug: 'flower-baskets', description: 'Baskets bursting with colourful chenille flowers.', image: '', order: 3, active: true },
-  { _id: 'cat-gifts', name: 'Gift Arrangements', slug: 'gift-arrangements', description: 'Gift boxes, keepsakes and little extras.', image: '', order: 4, active: true },
-  { _id: 'cat-custom', name: 'Custom Orders', slug: 'custom-orders', description: 'Your idea, your colours — made just for you.', image: '', order: 5, active: true },
+  { _id: 'cat-bouquets', name: 'Bouquets', slug: 'bouquets', description: 'Handmade chenille flower bouquets, hand-wrapped in Islamabad for birthdays, anniversaries and every occasion.', seoTitle: 'Handmade Flower Bouquets in Pakistan', seoDescription: 'Shop handmade chenille flower bouquets that never wilt. Roses, peonies and tulips, hand-wrapped in Islamabad and delivered across Pakistan.', image: '', order: 1, active: true },
+  { _id: 'cat-stems', name: 'Single Stems', slug: 'single-stems', description: 'A single everlasting rose, sunflower or tulip — a simple, sweet handmade gift.', seoTitle: 'Single Chenille Flowers: Rose, Tulip, Sunflower', seoDescription: 'Handmade single chenille roses, sunflowers and tulips that never wilt. A small, thoughtful gift, delivered across Pakistan from Islamabad.', image: '', order: 2, active: true },
+  { _id: 'cat-baskets', name: 'Flower Baskets', slug: 'flower-baskets', description: 'Baskets full of colourful handmade chenille flowers that never wilt.', seoTitle: 'Handmade Flower Baskets in Pakistan', seoDescription: 'Handmade flower baskets filled with chenille blooms that never wilt. Made to order in Islamabad and delivered across Pakistan.', image: '', order: 3, active: true },
+  { _id: 'cat-gifts', name: 'Gift Arrangements', slug: 'gift-arrangements', description: 'Handmade flower gift boxes, hampers and keepsakes for the people you love.', seoTitle: 'Flower Gift Boxes & Hampers in Pakistan', seoDescription: 'Handmade flower gift boxes, Eid hampers and desk pots with chenille blooms that never wilt. Made in Islamabad, delivered across Pakistan.', image: '', order: 4, active: true },
+  { _id: 'cat-custom', name: 'Custom Orders', slug: 'custom-orders', description: 'Your idea, your colours — a chenille bouquet made just for you.', seoTitle: 'Custom Handmade Flower Bouquets', seoDescription: 'Order a custom chenille bouquet in your own colours, flowers and budget. Handmade in Islamabad with delivery across Pakistan.', image: '', order: 5, active: true },
 ];
 
 const sizeOption = (s, m, l) => ({
@@ -147,7 +149,7 @@ export const seedProducts = [
     status: 'published', available: true, tags: ['roses', 'romantic'], colors: ['Red', 'Pink'], occasions: ['Anniversary', 'Valentine'],
     options: [sizeOption(0, 1500, 3000), wrappingOption], personalisation: fullPersonalisation,
     careInstructions: 'Keep away from water and direct sunlight. Dust gently with a soft brush.',
-    seoTitle: 'Midnight Rose Chenille Bouquet', seoDescription: 'Handmade crimson chenille rose bouquet.',
+    seoTitle: 'Midnight Rose Chenille Bouquet', seoDescription: 'Handmade crimson and blush chenille rose bouquet in matte black paper. A lasting anniversary or Valentine gift, delivered across Pakistan.',
   },
   {
     _id: 'p-2', name: 'Blush Peony Bouquet', slug: 'blush-peony-bouquet', category: 'cat-bouquets',
@@ -156,7 +158,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: true, bestseller: true, isNew: false,
     status: 'published', available: true, tags: ['peony'], colors: ['Pink'], occasions: ['Birthday', 'Mother\'s Day'],
     options: [sizeOption(0, 1200, 2500), wrappingOption], personalisation: fullPersonalisation,
-    careInstructions: 'No water needed. Store in a dry place.', seoTitle: '', seoDescription: '',
+    careInstructions: 'No water needed. Store in a dry place.', seoTitle: 'Blush Pink Peony Chenille Bouquet', seoDescription: 'Handmade blush-pink chenille peonies with a satin ribbon. A birthday or Mother’s Day bouquet that never wilts, delivered across Pakistan.',
   },
   {
     _id: 'p-3', name: 'Lavender Dreams Bouquet', slug: 'lavender-dreams-bouquet', category: 'cat-bouquets',
@@ -165,7 +167,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: false, bestseller: false, isNew: true,
     status: 'published', available: true, tags: ['tulip', 'pastel'], colors: ['Purple', 'White'], occasions: ['Birthday', 'Graduation'],
     options: [sizeOption(0, 1200, 2500), wrappingOption], personalisation: fullPersonalisation,
-    careInstructions: 'Keep away from moisture.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Keep away from moisture.', seoTitle: 'Lavender Tulip Chenille Bouquet', seoDescription: 'Handmade lilac and white chenille tulips with baby-breath accents. A pastel birthday or graduation bouquet, delivered across Pakistan.',
   },
   {
     _id: 'p-4', name: 'Single Red Rose', slug: 'single-red-rose', category: 'cat-stems',
@@ -174,7 +176,7 @@ export const seedProducts = [
     stock: 18, lowStockThreshold: 5, leadTimeDays: 3, featured: true, bestseller: true, isNew: false,
     status: 'published', available: true, tags: ['rose'], colors: ['Red'], occasions: ['Valentine', 'Anniversary'],
     options: [], personalisation: { recipientName: false, messageCard: true, colourPreference: false, specialInstructions: true },
-    careInstructions: 'Dust gently.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Dust gently.', seoTitle: 'Handmade Single Red Chenille Rose', seoDescription: 'One handmade red chenille rose that never wilts. A simple anniversary or Valentine gift, made in Islamabad and delivered across Pakistan.',
   },
   {
     _id: 'p-5', name: 'Sunflower Stem', slug: 'sunflower-stem', category: 'cat-stems',
@@ -183,7 +185,7 @@ export const seedProducts = [
     stock: 4, lowStockThreshold: 5, leadTimeDays: 3, featured: false, bestseller: false, isNew: true,
     status: 'published', available: true, tags: ['sunflower'], colors: ['Yellow'], occasions: ['Friendship', 'Get Well'],
     options: [], personalisation: { recipientName: false, messageCard: true, colourPreference: false, specialInstructions: true },
-    careInstructions: 'Dust gently.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Dust gently.', seoTitle: 'Handmade Chenille Sunflower Stem', seoDescription: 'A cheerful handmade chenille sunflower that never wilts. A sweet friendship or get-well gift, delivered across Pakistan from Islamabad.',
   },
   {
     _id: 'p-6', name: 'Tulip Trio', slug: 'tulip-trio', category: 'cat-stems',
@@ -193,7 +195,7 @@ export const seedProducts = [
     status: 'published', available: true, tags: ['tulip'], colors: ['Pink', 'Orange', 'White'], occasions: ['Birthday', 'Friendship'],
     options: [{ name: 'Colour Mix', required: true, values: [{ label: 'Pastel', priceAdjustment: 0 }, { label: 'Bright', priceAdjustment: 0 }, { label: 'All White', priceAdjustment: 0 }] }],
     personalisation: { recipientName: false, messageCard: true, colourPreference: false, specialInstructions: true },
-    careInstructions: 'Dust gently.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Dust gently.', seoTitle: 'Handmade Chenille Tulips, Set of 3', seoDescription: 'Three handmade chenille tulips in pastel, bright or all white, tied with twine. Flowers that never wilt, delivered across Pakistan.',
   },
   {
     _id: 'p-7', name: 'Rainbow Flower Basket', slug: 'rainbow-flower-basket', category: 'cat-baskets',
@@ -202,7 +204,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: true, bestseller: true, isNew: false,
     status: 'published', available: true, tags: ['basket', 'colourful'], colors: ['Multicolour'], occasions: ['Birthday', 'Congratulations'],
     options: [sizeOption(0, 2000, 4000)], personalisation: fullPersonalisation,
-    careInstructions: 'Keep the basket dry.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Keep the basket dry.', seoTitle: 'Rainbow Chenille Flower Basket', seoDescription: 'A woven basket full of colourful handmade chenille flowers. A birthday or congratulations gift that never wilts, delivered across Pakistan.',
   },
   {
     _id: 'p-8', name: 'Pastel Garden Basket', slug: 'pastel-garden-basket', category: 'cat-baskets',
@@ -211,7 +213,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: false, bestseller: false, isNew: true,
     status: 'published', available: true, tags: ['basket', 'pastel'], colors: ['Pink', 'White', 'Green'], occasions: ['Mother\'s Day', 'Wedding'],
     options: [sizeOption(0, 1800, 3500)], personalisation: fullPersonalisation,
-    careInstructions: 'Keep the basket dry.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Keep the basket dry.', seoTitle: 'Pastel Chenille Flower Basket', seoDescription: 'Handmade pastel chenille roses, daisies and lilies in a white wicker basket. For Mother’s Day or weddings, delivered across Pakistan.',
   },
   {
     _id: 'p-9', name: 'Bloom Gift Box', slug: 'bloom-gift-box', category: 'cat-gifts',
@@ -221,7 +223,7 @@ export const seedProducts = [
     status: 'published', available: true, tags: ['gift box'], colors: ['Pink'], occasions: ['Birthday', 'Eid', 'Anniversary'],
     options: [{ name: 'Add-on', required: false, values: [{ label: 'None', priceAdjustment: 0 }, { label: 'Teddy Bear', priceAdjustment: 800 }, { label: 'Scented Candle', priceAdjustment: 600 }] }],
     personalisation: fullPersonalisation,
-    careInstructions: 'Store chocolates in a cool place.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Store chocolates in a cool place.', seoTitle: 'Flower Gift Box with Chocolate', seoDescription: 'A keepsake gift box with a mini chenille bouquet, chocolate bar and handwritten card. For birthdays, Eid and anniversaries across Pakistan.',
   },
   {
     _id: 'p-10', name: 'Eid Mubarak Hamper', slug: 'eid-mubarak-hamper', category: 'cat-gifts',
@@ -230,7 +232,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: false, bestseller: false, isNew: false,
     status: 'published', available: true, tags: ['eid', 'seasonal'], colors: ['Gold', 'White'], occasions: ['Eid'],
     options: [], personalisation: fullPersonalisation,
-    careInstructions: 'Keep dry.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Keep dry.', seoTitle: 'Eid Gift Hamper with Flowers', seoDescription: 'A festive Eid hamper with a gold-and-white handmade chenille arrangement and Eid card. Made in Islamabad, delivered across Pakistan.',
   },
   {
     _id: 'p-11', name: 'Design Your Own Bouquet', slug: 'design-your-own-bouquet', category: 'cat-custom',
@@ -239,7 +241,7 @@ export const seedProducts = [
     stock: null, lowStockThreshold: 0, leadTimeDays: 14, featured: false, bestseller: false, isNew: false,
     status: 'published', available: true, tags: ['custom'], colors: ['Multicolour'], occasions: ['Any'],
     options: [], personalisation: fullPersonalisation,
-    careInstructions: '', seoTitle: '', seoDescription: '',
+    careInstructions: '', seoTitle: 'Design Your Own Chenille Bouquet', seoDescription: 'Choose your colours, flowers and budget, and we make a one-of-a-kind chenille bouquet by hand. Get a quote from Mystic Blooms, Islamabad.',
   },
   {
     _id: 'p-12', name: 'Daisy Desk Pot', slug: 'daisy-desk-pot', category: 'cat-gifts',
@@ -248,7 +250,7 @@ export const seedProducts = [
     stock: 0, lowStockThreshold: 3, leadTimeDays: 3, featured: false, bestseller: false, isNew: false,
     status: 'published', available: true, tags: ['daisy', 'pot'], colors: ['White', 'Yellow'], occasions: ['Friendship'],
     options: [], personalisation: { recipientName: false, messageCard: true, colourPreference: false, specialInstructions: false },
-    careInstructions: 'Dust gently.', seoTitle: '', seoDescription: '',
+    careInstructions: 'Dust gently.', seoTitle: 'Handmade Daisy Desk Pot', seoDescription: 'A tiny terracotta pot of handmade white chenille daisies that need no water. A cute desk or shelf gift, delivered across Pakistan.',
   },
 ];
 

@@ -7,7 +7,7 @@ const page = async (path) => (await api('GET', `/seo/page?path=${encodeURICompon
 
 test('pages get titles, canonical URLs and structured data', async () => {
   const p = await page('/product/blush-peony-bouquet/?utm_source=x');
-  assert.equal(p.title, 'Blush Peony Bouquet | Mystic Blooms');
+  assert.equal(p.title, 'Blush Pink Peony Chenille Bouquet | Mystic Blooms');
   assert.equal(p.canonical, 'https://shop.test/product/blush-peony-bouquet');
   assert.equal(p.jsonLd[0].offers.price, 3400);
   assert.equal(p.jsonLd[0].aggregateRating, undefined, 'no invented ratings');
@@ -16,6 +16,24 @@ test('pages get titles, canonical URLs and structured data', async () => {
   assert.match((await page('/checkout')).robots, /noindex/);
   assert.match((await page('/account/orders/1')).robots, /noindex/);
   for (const x of ['/nope', '/product/nope', '/policies/constructor', '/product/blush-peony-bouquet/extra']) assert.equal((await page(x)).status, 404, x);
+});
+
+test('local business details are real, and landing pages are listed', async () => {
+  const home = await page('/');
+  const shop = home.jsonLd[0];
+  assert.deepEqual(shop.address, { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' });
+  assert.equal(shop.telephone, undefined, 'sample phone is not published');
+  assert.equal(shop.email, undefined, 'sample email is not published');
+  assert.ok(home.links.some((l) => l.path === '/product/tulip-trio'));
+  const landing = await page('/flower-delivery-islamabad');
+  assert.equal(landing.status, 200);
+  assert.equal(landing.title, 'Flower & Bouquet Delivery in Islamabad | Mystic Blooms');
+  assert.ok((await api('GET', '/seo/sitemap.xml')).data.includes('https://shop.test/flower-delivery-islamabad<'));
+  for (const { path } of home.links) {
+    const p = await page(path);
+    assert.equal(p.status, 200, path);
+    assert.ok(p.title.length <= 65 && p.description.length <= 158 && !p.description.endsWith('…'), `${path}: ${p.title.length}/${p.description.length}`);
+  }
 });
 
 test('SEO settings change the output', async () => {

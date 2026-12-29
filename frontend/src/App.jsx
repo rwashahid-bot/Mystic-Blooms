@@ -30,6 +30,8 @@ import Profile from './pages/Account/Profile/Profile';
 import Addresses from './pages/Account/Addresses/Addresses';
 import MyOrders from './pages/Account/MyOrders/MyOrders';
 import MyOrderDetails from './pages/Account/MyOrderDetails/MyOrderDetails';
+import Landing from './pages/Landing/Landing';
+import { landingPages } from './data/landingPages';
 import NotFound from './pages/NotFound/NotFound';
 
 // Admin (code-split so customers never download the admin bundle)
@@ -78,6 +80,9 @@ const App = () => (
           <Route path="/faqs" element={<FAQ />} />
           <Route path="/custom-order" element={<CustomOrder />} />
           <Route path="/policies/:slug" element={<Policy />} />
+          {landingPages.map((p) => (
+            <Route key={p.path} path={p.path} element={<Landing key={p.path} page={p} />} />
+          ))}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />

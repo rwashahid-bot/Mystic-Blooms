@@ -5,6 +5,7 @@ import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import Logo from '../Logo/Logo';
 import { useStore } from '../../context/StoreContext';
+import { landingPages } from '../../data/landingPages';
 import { isValidEmail } from '../../utils/validators';
 import './Footer.css';
 
@@ -39,6 +40,9 @@ const Footer = () => {
             <li><Link to="/shop">All Products</Link></li>
             {categories.slice(0, 5).map((c) => (
               <li key={c._id}><Link to={`/category/${c.slug}`}>{c.name}</Link></li>
+            ))}
+            {landingPages.map((p) => (
+              <li key={p.path}><Link to={p.path}>{p.link}</Link></li>
             ))}
           </ul>
         </div>

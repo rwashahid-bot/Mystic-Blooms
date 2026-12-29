@@ -10,7 +10,7 @@ import './About.css';
 const About = () => {
   const { cms, settings } = useStore();
   const { about } = cms;
-  usePageTitle('About Us', 'The story behind Mystic Blooms, handmade chenille flowers from Rawalpindi.');
+  usePageTitle('About Us', 'The story behind Mystic Blooms, handmade chenille flowers from Islamabad.');
 
   return (
     <div className="about">
@@ -18,7 +18,7 @@ const About = () => {
 
       <section className="container section about__story">
         <div className="about__media">
-          {about.image ? <img src={about.image} alt="Our studio" /> : <ProductImage color="#d77fa1" alt="Handmade chenille flowers" />}
+          {about.image ? <img src={about.image} alt="Mystic Blooms handmade flower studio in Islamabad" /> : <ProductImage color="#d77fa1" alt="Handmade chenille flowers" />}
         </div>
         <div className="about__text">
           <span className="about__script">Hello from our studio</span>

@@ -5,7 +5,7 @@ import { allow } from '../lib/auth.js';
 import { config } from '../lib/config.js';
 import { col, getSingleton, oid, setSingleton } from '../lib/db.js';
 import { HttpError, parse } from '../lib/http.js';
-import { buildRobots, buildSitemap, cleanPath, GOOGLE_DEFAULTS, loadSeo, PAGES, resolvePage, SEPARATORS } from '../lib/seo.js';
+import { buildRobots, buildSitemap, cleanPath, crawlLinks, GOOGLE_DEFAULTS, loadSeo, PAGES, resolvePage, SEPARATORS } from '../lib/seo.js';
 import { seedCms } from '../seed/defaults.js';
 import { imageUrl } from './catalogue.js';
 
@@ -16,7 +16,8 @@ const cache = (res, seconds) => res.set('Cache-Control', `public, max-age=0, s-m
 // Everything the <head> of one page needs
 r.get('/seo/page', async (req, res) => {
   const [page, google] = await Promise.all([resolvePage(String(req.query.path || '/').slice(0, 500)), getSingleton('google', GOOGLE_DEFAULTS)]);
-  cache(res, 60).json({ ...page, siteVerification: google.siteVerification });
+  const links = page.status === 200 ? await crawlLinks(page.path) : [];
+  cache(res, 60).json({ ...page, links, siteVerification: google.siteVerification });
 });
 r.get('/seo/tracking', async (_req, res) => {
   const { ga4MeasurementId, gtmId } = await getSingleton('google', GOOGLE_DEFAULTS);

@@ -1,0 +1,10 @@
+{
+  "name": "Mystic Blooms",
+  "short_name": "Mystic Blooms",
+  "description": "Handmade chenille flowers from Islamabad, delivered across Pakistan.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fffaf7",
+  "theme_color": "#a64d6a",
+  "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png" }]
+}
