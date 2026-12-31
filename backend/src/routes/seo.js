@@ -11,7 +11,11 @@ import { imageUrl } from './catalogue.js';
 
 const r = Router();
 const text = (max) => z.string().trim().max(max);
-const cache = (res, seconds) => res.set('Cache-Control', `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=300`);
+// The CDN gives one saved answer to every website, so these public answers cannot name a single allowed origin
+const cache = (res, seconds) => {
+  res.removeHeader('Vary');
+  return res.set({ 'Cache-Control': `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=300`, 'Access-Control-Allow-Origin': '*' });
+};
 
 // Everything the <head> of one page needs
 r.get('/seo/page', async (req, res) => {

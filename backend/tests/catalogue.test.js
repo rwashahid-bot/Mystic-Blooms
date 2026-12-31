@@ -80,4 +80,10 @@ test('other websites are not allowed by CORS', async () => {
   const origin = async (o) => (await api('GET', '/settings', null, null, { Origin: o })).headers.get('access-control-allow-origin');
   assert.equal(await origin('https://shop.test'), 'https://shop.test');
   assert.equal(await origin('https://evil.test'), null);
+  // Answers saved by the CDN must work no matter who asked first
+  for (const Origin of ['https://shop.test', 'https://evil.test', '']) {
+    const { headers } = await api('GET', '/seo/tracking', null, null, Origin ? { Origin } : {});
+    assert.equal(headers.get('access-control-allow-origin'), '*');
+    assert.equal(headers.get('vary'), null);
+  }
 });
