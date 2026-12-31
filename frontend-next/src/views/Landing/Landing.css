@@ -1,0 +1,54 @@
+.landing .landing__text {
+  padding-top: 36px;
+  padding-bottom: 12px;
+  line-height: 1.8;
+}
+
+.landing__text p {
+  margin-bottom: 14px;
+  color: var(--color-muted);
+}
+
+.landing__text h2 {
+  margin-bottom: 16px;
+}
+
+.landing__text h3 {
+  margin: 18px 0 6px;
+  font-size: 1.05rem;
+}
+
+.landing__text table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-white);
+}
+
+.landing__text th,
+.landing__text td {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 20px;
+}
+
+.landing__more a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.landing__prices {
+  margin-bottom: 20px;
+  color: var(--color-muted);
+}
+
+.landing__text p,
+.landing__text table {
+  max-width: 820px;
+}

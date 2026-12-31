@@ -1,0 +1,58 @@
+.seo-admin__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.seo-admin__tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  font-size: 0.86rem;
+}
+
+.seo-admin__tabs button.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.seo-admin__summary {
+  margin-bottom: 14px;
+}
+
+.seo-admin__warning {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: #fbe9e7;
+  color: var(--color-danger);
+}
+
+.seo-admin__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.seo-admin__redirect {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.seo-admin__redirect .form-group {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .seo-admin__grid,
+  .seo-admin__redirect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
